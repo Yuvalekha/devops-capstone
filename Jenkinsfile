@@ -1,7 +1,7 @@
 pipeline {
     agent any
 
-    tools { nodejs 'node20' }   // Manage Jenkins > Tools > NodeJS installations (name: node20)
+    tools { nodejs 'node24' }   // Manage Jenkins > Tools > NodeJS installations (name: node24)
 
     environment {
         DOCKERHUB_USER = 'your-dockerhub-username'        // <-- change
