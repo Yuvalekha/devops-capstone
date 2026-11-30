@@ -1,0 +1,4 @@
+# Install with:  crontab scripts/crontab.txt   (as the ubuntu user on the App EC2)
+# m h dom mon dow  command
+0  2 * * * /home/ubuntu/scripts/backup.sh       >> /home/ubuntu/backup-cron.log  2>&1
+30 2 * * * /home/ubuntu/scripts/cleanup_logs.sh >> /home/ubuntu/cleanup-cron.log 2>&1

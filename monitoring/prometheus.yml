@@ -1,0 +1,20 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: node_exporter          # EC2 host metrics (CPU, memory, disk, network)
+    static_configs:
+      - targets: ['APP_EC2_PRIVATE_IP:9100']
+
+  - job_name: cadvisor               # Docker container metrics
+    static_configs:
+      - targets: ['APP_EC2_PRIVATE_IP:8080']
+
+  - job_name: taskflow_app           # app's own /metrics endpoint
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['APP_EC2_PRIVATE_IP:80']

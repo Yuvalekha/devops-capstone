@@ -1,0 +1,22 @@
+# Run on the MONITORING server (can be the Jenkins EC2 if it has enough RAM): docker compose -f docker-compose.monitoring.yml up -d
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports: ["9090:9090"]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    volumes:
+      - grafana_data:/var/lib/grafana
+    ports: ["3001:3000"]      # 3001 because Jenkins/app may use 3000/8080
+    restart: unless-stopped
+
+volumes:
+  prometheus_data:
+  grafana_data:

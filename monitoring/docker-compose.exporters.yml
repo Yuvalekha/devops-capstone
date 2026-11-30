@@ -1,0 +1,21 @@
+# Run on the APP EC2: docker compose -f docker-compose.exporters.yml up -d
+services:
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    pid: host
+    network_mode: host         # exposes :9100
+    volumes: ["/:/host:ro,rslave"]
+    command: ["--path.rootfs=/host"]
+    restart: unless-stopped
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    ports: ["8080:8080"]
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    restart: unless-stopped
