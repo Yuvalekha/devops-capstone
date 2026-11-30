@@ -110,4 +110,4 @@ crontab scripts/crontab.txt
 ```
 
 ## Author
-<Yuvalekha> – DevOps Capstone Project
+Yuvalekha – DevOps Capstone Project
