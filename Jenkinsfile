@@ -4,10 +4,10 @@ pipeline {
     tools { nodejs 'node24' }   // Manage Jenkins > Tools > NodeJS installations (name: node24)
 
     environment {
-        DOCKERHUB_USER = 'your-dockerhub-username'        // <-- change
+        DOCKERHUB_USER = 'yuvalekha'
         IMAGE_NAME     = 'taskflow'
         IMAGE          = "${DOCKERHUB_USER}/${IMAGE_NAME}"
-        APP_HOST       = 'APP_EC2_PUBLIC_OR_PRIVATE_IP'   // <-- change
+        APP_HOST       = '172.31.10.132'
         APP_USER       = 'ubuntu'
         CONTAINER_NAME = 'taskflow'
     }
