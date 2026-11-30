@@ -8,7 +8,7 @@ A small Node.js task-manager web app delivered through a complete CI/CD pipeline
 |---|---|
 | Source control | Git, GitHub |
 | CI/CD | Jenkins (on AWS EC2) |
-| App | Node.js 20 (no external runtime dependencies) |
+| App | Node.js 24 (no external runtime dependencies) |
 | Containerization | Docker, Docker Hub |
 | Infrastructure | AWS EC2 (Ubuntu 22.04) |
 | Monitoring | Prometheus, Grafana, Node Exporter, cAdvisor |
