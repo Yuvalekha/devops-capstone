@@ -3,7 +3,7 @@
 Replace anything in `<angle brackets>` with your own values.
 
 ## Phase 0 - Accounts and tools
-GitHub, Docker Hub and AWS accounts. Locally: Git, a terminal, optionally Node.js 18+.
+GitHub, Docker Hub and AWS accounts. Locally: Git, a terminal, optionally Node.js 22+.
 
 ## Phase 1 - Run locally
 ```bash
@@ -13,31 +13,31 @@ ENABLE_CHAOS=true npm start    # shows the chaos buttons (PowerShell: $env:ENABL
 ```
 
 ## Phase 2 - GitHub
-1. Create a **public** repo `taskflow-devops` (no README/.gitignore/licence).
+1. Create a **public** repo `devops-capstone` (no README/.gitignore/licence).
 2. `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`
 3. Create a fine-grained Personal Access Token (Contents: Read and write). Use it as the password when pushing.
 4. Push:
 ```bash
 git init && git add . && git commit -m "Initial commit"
 git branch -M main
-git remote add origin https://github.com/<user>/taskflow-devops.git
+git remote add origin https://github.com/<user>/devops-capstone.git
 git push -u origin main
 ```
 
 ## Phase 3 - Docker Hub
-Account Settings -> Personal access tokens -> new token (Read & Write). Copy it once. The `taskflow` repo is created by the first push; make sure it is **Public**.
+Account Settings -> Personal access tokens -> new token (Read & Write). Copy it once. The `devops-capstone` repo is created by the first push; make sure it is **Public**.
 
 ## Phase 4 - AWS key pair and security groups
 Key pair `devops-key` (RSA, `.pem`); on Mac/Linux run `chmod 400 devops-key.pem`.
 
 | Group | Port | Source | Purpose |
 |---|---|---|---|
-| sg-jenkins | 22 | My IP | SSH |
+| sg-jenkins | 22 | 0.0.0.0/0 | SSH |
 | sg-jenkins | 8080 | My IP and 0.0.0.0/0 | Jenkins UI + GitHub webhook |
-| sg-app | 22 | sg-jenkins and My IP | Deploy + SSH |
+| sg-app | 22 | sg-jenkins and 0.0.0.0/0 | Deploy + SSH |
 | sg-app | 80 | 0.0.0.0/0 | Public app |
 | sg-app | 9100, 8080 | sg-monitor | Exporters |
-| sg-monitor | 22 | My IP | SSH |
+| sg-monitor | 22 | 0.0.0.0/0 | SSH |
 | sg-monitor | 9090, 3001 | My IP | Prometheus, Grafana |
 
 Create all three groups first, then add the rules that reference each other.
@@ -46,9 +46,9 @@ Create all three groups first, then add the rules that reference each other.
 
 | Name | Size | Disk | Security group |
 |---|---|---|---|
-| jenkins-server | t3.medium (4 GB RAM) | 25 GB | sg-jenkins |
-| app-server | t3.micro | 15 GB | sg-app |
-| monitoring-server | t3.small | 15 GB | sg-monitor |
+| jenkins-server | t3.small | 25 GB | jenkins |
+| app-server | t3.micro | 15 GB | app |
+| monitoring-server | t3.micro | 15 GB | monitor |
 
 Note down each public and private IP. Public IPs change after stop/start; use private IPs for server-to-server traffic.
 
@@ -85,7 +85,7 @@ The signing key is renewed periodically. If the key download or `apt update` fai
 In the browser (`http://<jenkins-public-ip>:8080`):
 1. Unlock with `sudo cat /var/lib/jenkins/secrets/initialAdminPassword`, install suggested plugins, create the admin user.
 2. Manage Jenkins -> Plugins -> install **NodeJS** and **SSH Agent**, then restart.
-3. Manage Jenkins -> Tools -> NodeJS installations -> name **`node20`**, install automatically, version 20.x.
+3. Manage Jenkins -> Tools -> NodeJS installations -> name **`node24`**, install automatically, version 24.x.
 4. Manage Jenkins -> Credentials -> add:
    - `dockerhub-creds`: Username with password (Docker Hub username + access token)
    - `app-ec2-ssh`: SSH Username with private key (username `ubuntu`, full contents of `devops-key.pem`)
@@ -93,9 +93,9 @@ In the browser (`http://<jenkins-public-ip>:8080`):
 ## Phase 9 - App server
 ```bash
 mkdir -p ~/app-logs ~/scripts ~/backups
-git clone https://github.com/<user>/taskflow-devops.git
-cp ~/taskflow-devops/scripts/*.sh ~/scripts/ && chmod +x ~/scripts/*.sh
-cd ~/taskflow-devops/monitoring
+git clone https://github.com/<user>/devops-capstone.git
+cp ~/devops-capstone/scripts/*.sh ~/scripts/ && chmod +x ~/scripts/*.sh
+cd ~/devops-capstone/monitoring
 docker compose -f docker-compose.exporters.yml up -d
 curl -s localhost:9100/metrics | head -3 && curl -s localhost:8080/metrics | head -3
 ```
@@ -116,7 +116,7 @@ Repo -> Settings -> Webhooks -> Add: payload URL `http://<jenkins-public-ip>:808
 
 ## Phase 13 - Monitoring (monitoring-server)
 ```bash
-git clone https://github.com/<user>/taskflow-devops.git && cd taskflow-devops/monitoring
+git clone https://github.com/<user>/devops-capstone.git && cd devops-capstone/monitoring
 sed -i 's/APP_EC2_PRIVATE_IP/<app-private-ip>/g' prometheus.yml
 docker compose -f docker-compose.monitoring.yml up -d
 ```
@@ -129,7 +129,7 @@ docker compose -f docker-compose.monitoring.yml up -d
 ## Phase 14 - Cron (app-server)
 ```bash
 ~/scripts/backup.sh && ~/scripts/cleanup_logs.sh
-crontab ~/taskflow-devops/scripts/crontab.txt     # replaces the whole crontab
+crontab ~/devops-capstone/scripts/crontab.txt     # replaces the whole crontab
 crontab -l
 ```
 Backup at 02:00, cleanup at 02:30 daily.
