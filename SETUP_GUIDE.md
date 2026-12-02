@@ -33,8 +33,8 @@ Key pair `devops-key` (RSA, `.pem`); on Mac/Linux run `chmod 400 devops-key.pem`
 | Group | Port | Source | Purpose |
 |---|---|---|---|
 | sg-jenkins | 22 | 0.0.0.0/0 | SSH |
-| sg-jenkins | 8080 | My IP and 0.0.0.0/0 | Jenkins UI + GitHub webhook |
-| sg-app | 22 | sg-jenkins and 0.0.0.0/0 | Deploy + SSH |
+| sg-jenkins | 8080 | My IP | Jenkins UI + GitHub webhook |
+| sg-app | 22 | 0.0.0.0/0 | Deploy + SSH |
 | sg-app | 80 | 0.0.0.0/0 | Public app |
 | sg-app | 9100, 8080 | sg-monitor | Exporters |
 | sg-monitor | 22 | 0.0.0.0/0 | SSH |
