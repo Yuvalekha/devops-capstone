@@ -27,7 +27,7 @@ A small Node.js task-manager web app delivered through a complete CI/CD pipeline
 ```
 
 ## Full Setup Guide
-See [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md) for the step-by-step process: GitHub, Docker Hub, AWS EC2, Jenkins, webhook, Prometheus/Grafana and cron.
+See [`SETUP_GUIDE.md`](/SETUP_GUIDE.md) for the step-by-step process: GitHub, Docker Hub, AWS EC2, Jenkins, webhook, Prometheus/Grafana and cron.
 
 ## Run Locally
 ```bash
@@ -98,7 +98,7 @@ app_build_info                                         # which build is running
 7. Cron on the App EC2 backs up logs nightly (02:00) and deletes logs older than 7 days (02:30).
 
 ## Pipeline Setup Summary
-- Jenkins: Java 21, plugins Git, GitHub, Pipeline, NodeJS (tool named `node20`), SSH Agent, Credentials Binding.
+- Jenkins: Java 21, plugins Git, GitHub, Pipeline, NodeJS (tool named `node24`), SSH Agent, Credentials Binding.
 - Jenkins credentials: `dockerhub-creds` (username/password), `app-ec2-ssh` (SSH private key).
 - Edit `DOCKERHUB_USER` and `APP_HOST` at the top of the `Jenkinsfile`.
 - Security groups: Jenkins 8080 (your IP), App 80 (public) + 22 (Jenkins), Monitoring 9090/3001 (your IP).
