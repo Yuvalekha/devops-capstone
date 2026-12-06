@@ -25,7 +25,7 @@ git push -u origin main
 ```
 
 ## Phase 3 - Docker Hub
-Account Settings -> Personal access tokens -> new token (Read & Write). Copy it once. The `devops-capstone` repo is created by the first push; make sure it is **Public**.
+Account Settings -> Personal access tokens -> new token (Read & Write). Copy it once. The `taskflow` repo is created by the first push; make sure it is **Public**.
 
 ## Phase 4 - AWS key pair and security groups
 Key pair `devops-key` (RSA, `.pem`); on Mac/Linux run `chmod 400 devops-key.pem`.
